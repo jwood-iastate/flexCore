@@ -26,11 +26,3 @@ It fits no models.
 # install.packages("remotes")
 remotes::install_github("jwood-iastate/flexCore")
 ```
-
-## Status
-
-Development version 0.0.0.9000, contract version 0.1.0. The random-parameter
-and integration engine is being added in increments: CORE-01a (draws,
-transforms, simulated likelihoods, conditional weights, moments and
-Gauss-Hermite rules) is in place; CORE-01b adds derivatives, correlated
-non-normal terms and adaptive quadrature.
