@@ -1,0 +1,112 @@
+---
+title: "The flexverse suite contract"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The flexverse suite contract}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+```{r setup}
+library(flexCore)
+flex_contract_version()
+```
+
+flexCore holds the shared interface of the flexverse packages: flexCountReg,
+flexContReg, flexChoiceReg, flexSUR and flexEffects. It fits no models. This
+vignette states the contract that every package follows.
+
+## One home per generic
+
+Each shared function is an S3 generic defined once, in flexCore. Model
+packages register methods on it and re-export it, so loading several
+packages together does not hide any function. Generics that already exist in
+R (`predict()`, `vcov()`, `tidy()`, `ranef()` and others) get methods and are
+never redefined.
+
+The suite generics are `predict_target()`, `targets()`, `unit_coefs()`,
+`class_probs()` (with the alias `component_probs()`), `rpar_summary()`,
+`temporal_effects()`, `temporal_tests()`, `smoothest()`, `eff()`,
+`check_draws()`, `bootstrap_lrtest()`, `refit_bootstrap()` and
+`as_provider_table()`.
+
+## Targets are explicit
+
+A target names the random quantity being estimated and what it is
+conditioned on. Unit coefficients, the mean function evaluated at them, the
+conditional mean over them, the latent expected value and a future outcome are
+different estimands, and they are always separately named.
+
+```{r}
+flex_target_registry()[, c("target", "conditioning")]
+```
+
+A request also names a scale, a summary and an uncertainty type:
+
+```{r}
+str(flex_vocabulary()[c("scale", "summary", "uncertainty")])
+```
+
+A model package's `targets()` method lists the combinations it supports, and
+its `predict_target()` method returns a `flex_prediction` for each of them:
+
+```{r}
+flex_prediction(
+  estimate = 6.8, target = "latent_mean", uncertainty = "plugin",
+  unit_id = "batch-1", unit_status = "known", n_history = 1L,
+  meta = flex_meta(package = "flexCore", family = "Normal",
+                   hierarchy = "Normal-Normal")
+)
+```
+
+That value is the Normal–Normal posterior mean for an estimate of 10 with
+sampling variance 4 under a N(6, 1) prior: the weight on the estimate is
+1 / (1 + 4) = 0.2, so the posterior mean is 0.2 × 10 + 0.8 × 6 = 6.8.
+
+## Unsupported requests fail by class
+
+A method calls `check_target_supported()` before computing anything. An
+unsupported combination raises a condition of class
+`flex_error_unsupported_target`. A history-conditioned target without
+history raises `flex_error_missing_history`, and conditioning on data after
+the history cutoff raises `flex_error_leakage`. A method never falls back to
+a different target without the classed warning
+`flex_warning_marginal_fallback`.
+
+```{r}
+cnd <- tryCatch(abort_unsupported_target(target = "latent_mean"),
+                error = function(e) e)
+class(cnd)
+```
+
+## Provider tables
+
+`as_provider_table()` turns predictions into the table that flexEffects
+reads: one row per unit, window and target, with an estimate, a variance,
+the uncertainty type and, when available, joint dependence information.
+
+```{r}
+flex_provider(unit_id = c("s1", "s2"), window_id = "after",
+              target = "latent_mean", estimate = c(8, 2),
+              variance = c(1.5, 0.4), uncertainty = "plugin")
+```
+
+## Conformance
+
+Every model package runs `expect_conformance()` in its own tests. It checks
+that each advertised combination runs and returns a valid, correctly labeled
+table; that unlisted combinations and unknown targets raise the classed
+error; that history-conditioned rows say whether the unit was known or new;
+and that predictions which do not condition on history ignore held-out
+outcomes.
+
+## Versioning
+
+Adding a generic, an optional column or a target is a minor change. Changing
+a required column or the meaning of a target is a major change and comes
+with updated conformance tests. Model packages declare the minimum flexCore
+version they need.

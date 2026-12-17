@@ -1,0 +1,22 @@
+test_that("Gauss-Hermite rules integrate normal moments exactly", {
+  r <- gh_rule(5)
+  expect_equal(sum(r$w), 1)
+  expect_equal(sum(r$w * r$z), 0, tolerance = 1e-12)
+  expect_equal(sum(r$w * r$z^2), 1)
+  expect_equal(sum(r$w * r$z^4), 3)
+  r20 <- gh_rule(20)
+  expect_equal(sum(r20$w * exp(r20$z)), exp(0.5), tolerance = 1e-12)
+  expect_equal(gh_rule(1), list(z = 0, w = 1))
+})
+
+test_that("product grids and normal nodes have the documented sizes", {
+  g <- gh_grid(3, 2)
+  expect_equal(dim(g$Z), c(9L, 2L))
+  expect_equal(sum(g$w), 1)
+  expect_equal(sum(g$w * g$Z[, 1]^2 * g$Z[, 2]^2), 1)
+  expect_equal(nrow(normal_nodes(2)$Z), 400L)
+  big <- normal_nodes(5)
+  expect_equal(dim(big$Z), c(4096L, 5L))
+  expect_equal(unname(colMeans(big$Z)), rep(0, 5), tolerance = 1e-12)
+  expect_equal(unname(apply(big$Z, 2, var)), rep(1, 5), tolerance = 0.02)
+})
