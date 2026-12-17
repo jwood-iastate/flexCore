@@ -62,7 +62,7 @@ functions signal an error and the \verb{warn_*()} functions a warning.
 }
 \description{
 Model packages raise these conditions so that callers and
-\code{\link[=check_conformance]{check_conformance()}} can recognise them by class.
+\code{\link[=check_conformance]{check_conformance()}} can recognize them by class.
 }
 \details{
 \itemize{
