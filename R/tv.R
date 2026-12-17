@@ -159,6 +159,9 @@ makepredictcall.flex_tv <- function(var, call) {
   fn <- call[[1L]]
   nm <- if (is.call(fn)) as.character(fn[[3L]]) else as.character(fn)
   if (!identical(nm, "tv")) return(NextMethod())
+  # The periods and the basis as values, so designs on new data do not
+  # depend on variables that may have changed since the fit
   call$levels <- attr(var, "levels")
+  call$basis <- attr(var, "basis")
   call
 }
