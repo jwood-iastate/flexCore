@@ -6,3 +6,10 @@
 ^docs$
 ^_pkgdown\.yml$
 ^dev$
+^cran-comments\.md$
+^CRAN-SUBMISSION$
+^\.Rhistory$
+^\.gitignore$
+^vignettes/.*\.html$
+^vignettes/.*\.R$
+^flexCore\.Rcheck$

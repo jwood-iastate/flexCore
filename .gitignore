@@ -6,3 +6,6 @@ inst/doc
 docs
 *.tar.gz
 flexCore.Rcheck/
+vignettes/*.html
+vignettes/*.R
+CRAN-SUBMISSION

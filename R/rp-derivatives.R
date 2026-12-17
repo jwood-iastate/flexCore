@@ -125,6 +125,16 @@ rp_coefficient_derivatives <- function(U, dists, mu, scale = NULL, L = NULL,
 #' @returns A list with matrices `location`, `scale` (or `chol`),
 #'   `het_mean` and `het_var` (each `NULL` when absent) and `all`, their
 #'   column bind.
+#' @examples
+#' # Score contributions of a normal random coefficient for three rows of
+#' # two units, with weights times family scores A
+#' U <- rp_expand(rp_draws(2, R = 50, K = 1,
+#'                         rp_draw_settings("halton_shifted", seed = 1)),
+#'                unit = c(1, 1, 2))
+#' X <- cbind(c(0.5, 1, -0.3))
+#' A <- matrix(0.02, 3, 50)
+#' s <- rp_score_terms(A, X, U, "n", location = 0.2, scale = 0.4)
+#' colSums(s$all)
 #' @export
 rp_score_terms <- function(A, X, U, dists, location, scale = NULL, L = NULL,
                            X_het_mean = NULL, het_mean_coefs = NULL,

@@ -20,6 +20,28 @@
 #' @param level Interval level.
 #' @param ... Passed to methods.
 #' @returns A `flex_prediction` data frame.
+#' @examples
+#' # A toy model class whose marginal mean is a fixed number
+#' toy <- structure(list(mean = 6), class = "toy_model")
+#' targets.toy_model <- function(object, ...) {
+#'   new_flex_targets(target = "marginal_mean", reference = "Fixed mean")
+#' }
+#' predict_target.toy_model <- function(object, newdata = NULL, target,
+#'                                      scale = "response", summary = "mean",
+#'                                      uncertainty = "none", history = NULL,
+#'                                      ...) {
+#'   check_target_supported(object, target, scale, summary, uncertainty)
+#'   flex_prediction(object$mean, target = target, uncertainty = uncertainty,
+#'                   unit_status = "new", n_history = 0L,
+#'                   meta = flex_meta(object, package = "flexCore"))
+#' }
+#' # check_target_supported() looks up targets() from inside flexCore, so
+#' # the methods are registered, as a package's NAMESPACE would do
+#' registerS3method("targets", "toy_model", targets.toy_model,
+#'                  envir = asNamespace("flexCore"))
+#' predict_target(toy, target = "marginal_mean")
+#' # An unsupported target raises a classed condition
+#' try(predict_target(toy, target = "latent_mean"))
 #' @export
 predict_target <- function(object, newdata = NULL, target,
                            scale = "response", summary = "mean",
@@ -50,6 +72,16 @@ predict_target.default <- function(object, newdata = NULL, target,
 #' @param ... Passed to methods.
 #' @returns A `flex_targets` table (see [new_flex_targets()]). The default
 #'   method returns an empty table.
+#' @examples
+#' toy <- structure(list(), class = "toy_model")
+#' targets.toy_model <- function(object, ...) {
+#'   new_flex_targets(target = c("marginal_mean", "future_outcome"),
+#'                    uncertainty = c("none", "plugin"),
+#'                    reference = "Toy model")
+#' }
+#' targets(toy)
+#' # Without a method: an empty table
+#' targets(structure(list(), class = "other_model"))
 #' @export
 targets <- function(object, ...) UseMethod("targets")
 
@@ -70,6 +102,14 @@ targets.default <- function(object, ...) new_flex_targets()
 #' @returns A data frame with one row per unit, class (or `"Overall"`) and
 #'   random term, and columns `unit_id`, `class`, `term`, `estimate` and
 #'   `std_error`.
+#' @examples
+#' # A model package registers a method for its fitted-model class
+#' unit_coefs.toy_model <- function(object, newdata = NULL, history = NULL,
+#'                                  ...) {
+#'   data.frame(unit_id = c("a", "b"), class = "Overall", term = "x",
+#'              estimate = c(0.8, 1.3), std_error = c(0.20, 0.25))
+#' }
+#' unit_coefs(structure(list(), class = "toy_model"))
 #' @export
 unit_coefs <- function(object, newdata = NULL, history = NULL, ...) {
   UseMethod("unit_coefs")
@@ -89,6 +129,13 @@ unit_coefs <- function(object, newdata = NULL, history = NULL, ...) {
 #' @param ... Passed to methods.
 #' @returns A matrix with one row per unit or observation and one column
 #'   per class, with core metadata as attributes.
+#' @examples
+#' class_probs.toy_model <- function(object, newdata = NULL,
+#'                                   conditioning = "prior", history = NULL,
+#'                                   ...) {
+#'   matrix(c(0.3, 0.7), nrow = 1, dimnames = list(NULL, c("class1", "class2")))
+#' }
+#' class_probs(structure(list(), class = "toy_model"))
 #' @export
 class_probs <- function(object, newdata = NULL,
                         conditioning = c("prior", "posterior", "history"),
@@ -109,6 +156,12 @@ component_probs <- function(object, ...) class_probs(object, ...)
 #' @param object A fitted model with random parameters.
 #' @param ... Passed to methods.
 #' @returns A list with a `terms` data frame.
+#' @examples
+#' rpar_summary.toy_model <- function(object, ...) {
+#'   list(terms = data.frame(term = "x", distribution = "n", mean = 0.5,
+#'                           sd = 0.2))
+#' }
+#' rpar_summary(structure(list(), class = "toy_model"))$terms
 #' @export
 rpar_summary <- function(object, ...) UseMethod("rpar_summary")
 
@@ -128,6 +181,13 @@ rpar_summary <- function(object, ...) UseMethod("rpar_summary")
 #' @returns A data frame. `temporal_effects()` has at least the columns
 #'   `part`, `term`, `period`, `estimate`, `std_error`, `lower` and
 #'   `upper`.
+#' @examples
+#' temporal_effects.toy_model <- function(object, term = NULL, level = 0.95,
+#'                                        vcov = NULL, ...) {
+#'   data.frame(term = "x", period = c("2020", "2021"),
+#'              estimate = c(0.4, 0.6), std.error = c(0.1, 0.1))
+#' }
+#' temporal_effects(structure(list(), class = "toy_model"))
 #' @export
 temporal_effects <- function(object, term = NULL, level = 0.95, vcov = NULL,
                              ...) {
@@ -154,6 +214,13 @@ temporal_tests <- function(object, term = NULL, vcov = NULL,
 #' @param seed Random seed for the simulations.
 #' @param ... Passed to methods.
 #' @returns A data frame with one row per term and grid point.
+#' @examples
+#' smoothest.toy_model <- function(object, term = NULL, n = 100, level = 0.95,
+#'                                 nsim = 10000, seed = NULL, ...) {
+#'   x <- seq(0, 1, length.out = n)
+#'   data.frame(smooth = "s(x)", x = x, estimate = sin(2 * pi * x))
+#' }
+#' head(smoothest(structure(list(), class = "toy_model"), n = 5))
 #' @export
 smoothest <- function(object, term = NULL, n = 100, level = 0.95,
                       nsim = 10000, seed = NULL, ...) {
@@ -183,6 +250,13 @@ smoothest <- function(object, term = NULL, n = 100, level = 0.95,
 #' @param by Optional grouping variables.
 #' @param ... Passed to methods.
 #' @returns A data frame with one row per variable (and group).
+#' @examples
+#' # A model package registers an eff() method for its fitted-model class
+#' eff.toy_model <- function(object, newdata = NULL, variables = NULL,
+#'                           type = "ame", ...) {
+#'   data.frame(variable = "x", type = type, estimate = object$slope)
+#' }
+#' eff(structure(list(slope = 0.5), class = "toy_model"))
 #' @export
 eff <- function(object, newdata = NULL, variables = NULL,
                 type = c("ame", "mem", "elasticity", "semi_elasticity",
@@ -206,6 +280,15 @@ eff <- function(object, newdata = NULL, variables = NULL,
 #' @param seed Seed for the new draws.
 #' @param ... Passed to methods.
 #' @returns An object with a print method.
+#' @examples
+#' # A method refits the model with more draws and reports the changes
+#' # through new_check_draws()
+#' check_draws.toy_model <- function(object, multiplier = 2, seed = NULL, ...) {
+#'   new_check_draws(c(b = 1), c(b = 1.02), loglik = -50.2,
+#'                   loglik_new = -50.1, draws = 100,
+#'                   draws_new = 100 * multiplier)
+#' }
+#' check_draws(structure(list(), class = "toy_model"))
 #' @export
 check_draws <- function(object, multiplier = 2, seed = NULL, ...) {
   UseMethod("check_draws")
@@ -222,6 +305,15 @@ check_draws <- function(object, multiplier = 2, seed = NULL, ...) {
 #' @param seed Random seed.
 #' @param ... Passed to methods.
 #' @returns An object of class `htest`.
+#' @examples
+#' bootstrap_lrtest.toy_model <- function(restricted, full, B = 199,
+#'                                        seed = NULL, ...) {
+#'   structure(list(statistic = c(LR = 4.2), parameter = c(B = B),
+#'                  p.value = 0.06, method = "Parametric bootstrap LR test",
+#'                  data.name = "restricted vs full"), class = "htest")
+#' }
+#' m <- structure(list(), class = "toy_model")
+#' bootstrap_lrtest(m, m, B = 99)
 #' @export
 bootstrap_lrtest <- function(restricted, full, B = 199, seed = NULL, ...) {
   UseMethod("bootstrap_lrtest")
@@ -232,6 +324,13 @@ bootstrap_lrtest <- function(restricted, full, B = 199, seed = NULL, ...) {
 #' @param x An object holding predictions, usually a [flex_prediction()].
 #' @param ... Passed to methods.
 #' @returns A [flex_provider()] table.
+#' @examples
+#' p <- flex_prediction(estimate = c(6.8, 1.9), target = "latent_mean",
+#'                      uncertainty = "plugin", unit_id = c("s1", "s2"),
+#'                      period = "after", std_error = c(0.9, 0.5),
+#'                      unit_status = "known", n_history = 1L,
+#'                      meta = flex_meta(package = "flexCore"))
+#' as_provider_table(p)
 #' @export
 as_provider_table <- function(x, ...) UseMethod("as_provider_table")
 

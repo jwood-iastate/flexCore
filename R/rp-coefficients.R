@@ -60,6 +60,15 @@ rp_standardize <- function(U, dist) {
 #' @returns A list with `mu` (an `n` by K matrix), `multiplier` (length
 #'   `n`) and `mean_multiplier` (an `n` by K matrix: the factor applied to
 #'   the location of each `g` term, 1 for the others).
+#' @examples
+#' # Two random parameters (normal and gamma) with heterogeneity in means
+#' # and variances from one variable z
+#' z <- cbind(c(0, 1, 2))
+#' loc <- rp_locations(c(0.5, 2), c("n", "g"), n = 3, X_het_mean = z,
+#'                     het_mean_coefs = c(0.1, 0.2), X_het_var = z,
+#'                     het_var_coefs = 0.1)
+#' loc$mu
+#' loc$multiplier
 #' @export
 rp_locations <- function(location, dists, n, X_het_mean = NULL,
                          het_mean_coefs = NULL, X_het_var = NULL,

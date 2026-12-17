@@ -1,12 +1,18 @@
 # flexCore
 
-flexCore holds the shared interface of the **flexverse** packages:
-flexCountReg, flexContReg, flexChoiceReg, flexSUR and flexEffects.
-Several of these are planned. flexCountReg in future verions will
-use this. It defines the generic functions, the prediction-target 
-vocabulary, the result and provider tables, the classed 
-conditions and the conformance checks that the packages share. 
-It fits no models.
+flexCore holds the shared interface of the **flexverse** regression
+packages: flexCountReg (on CRAN), flexSUR, and the planned flexContReg,
+flexChoiceReg and flexEffects. It defines the generic functions, the
+prediction-target vocabulary, the result and provider tables, the classed
+conditions and the conformance checks that the packages share. It fits no
+models.
+
+It also provides model-independent tools for random-parameter and
+hierarchical models that any package can use: Halton and randomized
+quasi-Monte Carlo draws, random coefficients with heterogeneity,
+correlation and Gaussian-copula dependence, simulated likelihoods and their
+derivatives, closed-form moments, draw-sensitivity checks, and Laplace and
+adaptive Gauss-Hermite integration over Gaussian random effects.
 
 ## Why it exists
 
@@ -23,6 +29,10 @@ It fits no models.
 ## Installation
 
 ```r
+# From CRAN, once released
+install.packages("flexCore")
+
+# Development version
 # install.packages("remotes")
 remotes::install_github("jwood-iastate/flexCore")
 ```

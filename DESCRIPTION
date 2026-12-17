@@ -1,26 +1,31 @@
 Package: flexCore
 Type: Package
-Title: Shared Interfaces for the 'flexverse' Regression Packages
-Version: 0.0.0.9000
+Title: Shared Generics and Random-Parameter Tools for Regression Packages
+Version: 0.1.0
 Authors@R: person("Jonathan", "Wood", email = "jwood2@iastate.edu",
                   role = c("aut", "cre"),
                   comment = c(ORCID = "0000-0003-0131-6384"))
-Description: Defines the generic functions, prediction-target vocabulary,
-    result and provider tables, classed conditions and conformance checks
-    shared by the 'flexverse' regression packages ('flexCountReg',
-    'flexContReg', 'flexChoiceReg' and 'flexSUR') and the
-    intervention-evaluation package 'flexEffects'. Each package registers
-    methods on these generics, so loading several of them together does
-    not mask any function, and every prediction states its target, scale,
-    conditioning information and uncertainty type. The package also defines 
-    methods used for mixeed-effects, random parameters, and hierarchical models
-    that can be used in any package, not just the 'flexverse' packages. This is 
-    similar in concept to using the 'maxLik' package for maximum likelihood 
-    estimation.
+Description: Defines the shared interface of the 'flexverse' family of
+    regression packages, of which 'flexCountReg' is the first: S3 generic
+    functions for marginal and ratio effects, smooth and time-varying
+    terms, class membership probabilities, unit-level coefficients,
+    simulation checks and bootstrap likelihood-ratio tests; a vocabulary of
+    prediction targets, scales and uncertainty types; result and provider
+    tables; classed conditions; and conformance tests for packages that
+    implement the generics. Each package registers methods, so loading
+    several of them together masks nothing. The package also provides
+    model-independent numerical tools for random-parameter and hierarchical
+    models, which any package can use: Halton and randomized quasi-Monte
+    Carlo draws, random coefficients with heterogeneity, correlation and
+    Gaussian-copula dependence, simulated likelihoods with their analytic
+    derivatives, closed-form moments, and Laplace and adaptive
+    Gauss-Hermite integration over Gaussian random effects. The simulation
+    methods follow Train (2009) <doi:10.1017/CBO9780511805271>.
 License: MIT + file LICENSE
 URL: https://github.com/jwood-iastate/flexCore
 BugReports: https://github.com/jwood-iastate/flexCore/issues
 Encoding: UTF-8
+Language: en-US
 Depends: R (>= 4.5.0)
 Imports: Matrix, stats, utils
 Suggests: knitr, lamW, randtoolbox, rmarkdown, testthat (>= 3.0.0)

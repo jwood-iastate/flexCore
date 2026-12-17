@@ -1,4 +1,6 @@
-# flexCore 0.0.0.9000
+# flexCore 0.1.0
+
+* Initial CRAN submission.
 
 * Suite interface contract version 0.1.0 (CORE-00): generics, target
   vocabulary, `flex_prediction`, `flex_targets` and `flex_provider` tables,

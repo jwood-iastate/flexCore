@@ -26,6 +26,28 @@
 #'   `error = FALSE`, a possibly empty character vector of problems). The
 #'   `expect_*()` functions are testthat expectations and return their
 #'   input invisibly.
+#' @examples
+#' # A toy model class whose marginal mean is a fixed number. A model
+#' # package registers these methods through its NAMESPACE; here they are
+#' # registered by hand.
+#' targets.toy_model <- function(object, ...) {
+#'   new_flex_targets(target = "marginal_mean", reference = "Fixed mean")
+#' }
+#' predict_target.toy_model <- function(object, newdata = NULL, target,
+#'                                      scale = "response", summary = "mean",
+#'                                      uncertainty = "none", history = NULL,
+#'                                      ...) {
+#'   check_target_supported(object, target, scale, summary, uncertainty)
+#'   flex_prediction(object$mean, target = target, uncertainty = uncertainty,
+#'                   unit_status = "new", n_history = 0L,
+#'                   meta = flex_meta(object, package = "flexCore"))
+#' }
+#' registerS3method("targets", "toy_model", targets.toy_model,
+#'                  envir = asNamespace("flexCore"))
+#' registerS3method("predict_target", "toy_model", predict_target.toy_model,
+#'                  envir = asNamespace("flexCore"))
+#' toy <- structure(list(mean = 6), class = "toy_model")
+#' check_conformance(toy, error = FALSE)   # no problems: character(0)
 #' @export
 check_conformance <- function(fit, newdata = NULL, history = NULL,
                               response = NULL, error = TRUE, ...) {
