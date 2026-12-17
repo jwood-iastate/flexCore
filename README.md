@@ -1,10 +1,12 @@
 # flexCore
 
 flexCore holds the shared interface of the **flexverse** packages:
-flexCountReg, flexContReg, flexChoiceReg, flexSUR and flexEffects. It defines
-the generic functions, the prediction-target vocabulary, the result and
-provider tables, the classed conditions and the conformance checks that the
-packages share. It fits no models.
+flexCountReg, flexContReg, flexChoiceReg, flexSUR and flexEffects.
+Several of these are planned. flexCountReg in future verions will
+use this. It defines the generic functions, the prediction-target 
+vocabulary, the result and provider tables, the classed 
+conditions and the conformance checks that the packages share. 
+It fits no models.
 
 ## Why it exists
 
