@@ -11,6 +11,9 @@ are in development.
 0 errors | 0 warnings | 1 note
 
 * This is a new submission.
+* Words that the incoming check may flag as possibly misspelled in the
+  Description are correct: 'flexverse' (the name of the package family),
+  Halton, Gauss-Hermite and Monte Carlo (names of methods).
 
 ## Test environments
 

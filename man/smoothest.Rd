@@ -36,3 +36,11 @@ A data frame with one row per term and grid point.
 Evaluates smooth terms on a grid with pointwise and simultaneous
 confidence bands.
 }
+\examples{
+smoothest.toy_model <- function(object, term = NULL, n = 100, level = 0.95,
+                                nsim = 10000, seed = NULL, ...) {
+  x <- seq(0, 1, length.out = n)
+  data.frame(smooth = "s(x)", x = x, estimate = sin(2 * pi * x))
+}
+head(smoothest(structure(list(), class = "toy_model"), n = 5))
+}

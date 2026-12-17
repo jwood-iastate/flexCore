@@ -25,3 +25,12 @@ Posterior means and standard deviations of each unit's random
 coefficients, given its history: the \code{unit_coefficients} target in a
 compact data frame.
 }
+\examples{
+# A model package registers a method for its fitted-model class
+unit_coefs.toy_model <- function(object, newdata = NULL, history = NULL,
+                                 ...) {
+  data.frame(unit_id = c("a", "b"), class = "Overall", term = "x",
+             estimate = c(0.8, 1.3), std_error = c(0.20, 0.25))
+}
+unit_coefs(structure(list(), class = "toy_model"))
+}

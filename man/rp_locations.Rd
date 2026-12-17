@@ -40,3 +40,13 @@ current form: the location shift \code{X_het_mean \%*\% gamma_k} is added for
 \code{n}, \code{ln}, \code{t} and \code{u} terms and multiplies the mean of \code{g} terms (on the
 log scale), and every scale is multiplied by \code{exp(X_het_var \%*\% delta)}.
 }
+\examples{
+# Two random parameters (normal and gamma) with heterogeneity in means
+# and variances from one variable z
+z <- cbind(c(0, 1, 2))
+loc <- rp_locations(c(0.5, 2), c("n", "g"), n = 3, X_het_mean = z,
+                    het_mean_coefs = c(0.1, 0.2), X_het_var = z,
+                    het_var_coefs = 0.1)
+loc$mu
+loc$multiplier
+}

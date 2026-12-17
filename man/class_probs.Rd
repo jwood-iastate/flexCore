@@ -36,3 +36,11 @@ Prior probabilities from the membership model, posterior probabilities
 given each unit's outcomes, or (for panel models) the prior updated with
 the unit's earlier rows. \code{component_probs()} is an alias.
 }
+\examples{
+class_probs.toy_model <- function(object, newdata = NULL,
+                                  conditioning = "prior", history = NULL,
+                                  ...) {
+  matrix(c(0.3, 0.7), nrow = 1, dimnames = list(NULL, c("class1", "class2")))
+}
+class_probs(structure(list(), class = "toy_model"))
+}

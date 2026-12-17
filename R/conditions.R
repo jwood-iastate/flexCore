@@ -1,7 +1,7 @@
 #' Classed conditions for the flexverse packages
 #'
 #' Model packages raise these conditions so that callers and
-#' [check_conformance()] can recognise them by class.
+#' [check_conformance()] can recognize them by class.
 #'
 #' * `abort_unsupported_target()`: class `flex_error_unsupported_target`.
 #' * `abort_missing_history()`: class `flex_error_missing_history`.

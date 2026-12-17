@@ -23,3 +23,13 @@ Tests a restricted model against a larger one in which it is nested,
 simulating the reference distribution of the likelihood-ratio statistic
 from the fitted restricted model.
 }
+\examples{
+bootstrap_lrtest.toy_model <- function(restricted, full, B = 199,
+                                       seed = NULL, ...) {
+  structure(list(statistic = c(LR = 4.2), parameter = c(B = B),
+                 p.value = 0.06, method = "Parametric bootstrap LR test",
+                 data.name = "restricted vs full"), class = "htest")
+}
+m <- structure(list(), class = "toy_model")
+bootstrap_lrtest(m, m, B = 99)
+}

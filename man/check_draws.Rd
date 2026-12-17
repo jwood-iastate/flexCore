@@ -23,3 +23,13 @@ Refits a simulation-based model from its solution with more draws and new
 random shifts, and reports how much the log-likelihood, estimates and
 standard errors change.
 }
+\examples{
+# A method refits the model with more draws and reports the changes
+# through new_check_draws()
+check_draws.toy_model <- function(object, multiplier = 2, seed = NULL, ...) {
+  new_check_draws(c(b = 1), c(b = 1.02), loglik = -50.2,
+                  loglik_new = -50.1, draws = 100,
+                  draws_new = 100 * multiplier)
+}
+check_draws(structure(list(), class = "toy_model"))
+}

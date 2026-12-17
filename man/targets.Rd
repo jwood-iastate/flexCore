@@ -22,3 +22,14 @@ method returns an empty table.
 Returns the combinations of target, scale, summary and uncertainty type
 that \code{\link[=predict_target]{predict_target()}} supports for a fitted model.
 }
+\examples{
+toy <- structure(list(), class = "toy_model")
+targets.toy_model <- function(object, ...) {
+  new_flex_targets(target = c("marginal_mean", "future_outcome"),
+                   uncertainty = c("none", "plugin"),
+                   reference = "Toy model")
+}
+targets(toy)
+# Without a method: an empty table
+targets(structure(list(), class = "other_model"))
+}

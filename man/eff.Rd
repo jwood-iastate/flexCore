@@ -54,3 +54,11 @@ ratio effects of covariates on a stated target. For log-link models,
 documents when a coefficient IRR exp(beta) is valid and when the ratio of
 predicted means is reported instead.
 }
+\examples{
+# A model package registers an eff() method for its fitted-model class
+eff.toy_model <- function(object, newdata = NULL, variables = NULL,
+                          type = "ame", ...) {
+  data.frame(variable = "x", type = type, estimate = object$slope)
+}
+eff(structure(list(slope = 0.5), class = "toy_model"))
+}

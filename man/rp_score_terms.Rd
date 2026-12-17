@@ -67,3 +67,14 @@ the heterogeneity-in-means coefficients (all columns of \code{X_het_mean} for
 term 1, then term 2, ...) and the heterogeneity-in-variances
 coefficients.
 }
+\examples{
+# Score contributions of a normal random coefficient for three rows of
+# two units, with weights times family scores A
+U <- rp_expand(rp_draws(2, R = 50, K = 1,
+                        rp_draw_settings("halton_shifted", seed = 1)),
+               unit = c(1, 1, 2))
+X <- cbind(c(0.5, 1, -0.3))
+A <- matrix(0.02, 3, 50)
+s <- rp_score_terms(A, X, U, "n", location = 0.2, scale = 0.4)
+colSums(s$all)
+}

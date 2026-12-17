@@ -20,3 +20,11 @@ A \code{\link[=flex_provider]{flex_provider()}} table.
 \description{
 Convert predictions to a provider table
 }
+\examples{
+p <- flex_prediction(estimate = c(6.8, 1.9), target = "latent_mean",
+                     uncertainty = "plugin", unit_id = c("s1", "s2"),
+                     period = "after", std_error = c(0.9, 0.5),
+                     unit_status = "known", n_history = 1L,
+                     meta = flex_meta(package = "flexCore"))
+as_provider_table(p)
+}

@@ -33,3 +33,11 @@ period with standard errors and intervals. \code{temporal_tests()} returns
 Wald tests that the period effects are equal, overall and between
 adjacent periods.
 }
+\examples{
+temporal_effects.toy_model <- function(object, term = NULL, level = 0.95,
+                                       vcov = NULL, ...) {
+  data.frame(term = "x", period = c("2020", "2021"),
+             estimate = c(0.4, 0.6), std.error = c(0.1, 0.1))
+}
+temporal_effects(structure(list(), class = "toy_model"))
+}

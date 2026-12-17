@@ -19,3 +19,10 @@ The population distribution of each random parameter: distribution,
 location and scale, mean, standard deviation, median, 5th and 95th
 percentiles and share above zero, by class where relevant.
 }
+\examples{
+rpar_summary.toy_model <- function(object, ...) {
+  list(terms = data.frame(term = "x", distribution = "n", mean = 0.5,
+                          sd = 0.2))
+}
+rpar_summary(structure(list(), class = "toy_model"))$terms
+}
